@@ -171,7 +171,7 @@ int main() {
     file2 << "size;best;worst\n";
     int arr_0[]={100,500,1000,2500,5000,10000};
     for (int i = 0; i < 6; i++) {
-        vector<int> arr1(arr_0[i]*10),arr2(arr_0[i]*10);
+        vector<int> arr1(arr_0[i]),arr2(arr_0[i]);
         
 
         double sum[2] = {0};
@@ -202,7 +202,7 @@ int main() {
             sum[1] += time_worst;
             
         }
-        add_to_file({sum[0] / TEST_RUNS, sum[1] / TEST_RUNS,}, arr0[i], file2);
+        add_to_file({sum[0] / TEST_RUNS, sum[1] / TEST_RUNS,}, arr_0[i], file2);
         
     }
 
