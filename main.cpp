@@ -170,7 +170,7 @@ int main() {
     ofstream file2("insertion.csv");
     file2 << "size;best;worst\n";
     for (int i = 0; i < 6; i++) {
-        vector<int> arr1(arr0[i]),arr2(arr0[i]);
+        vector<int> arr1(arr0[i]*10),arr2(arr0[i]*10);
         
 
         double sum[2] = {0};
