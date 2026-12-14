@@ -34,7 +34,33 @@ void shell_sort(vector<int>& v) {
         h /= 2;
     }
 }
-
+void shell_sort(vector<long long>& v) {
+    int h = v.size() / 2;
+    while (h > 0) {
+        for (int i = h; i < v.size(); i++) {
+            int j = i - h;
+            while (j >= 0 && v[j] > v[j + h]) {
+                long long temp = v[j];
+                v[j] = v[j + h];
+                v[j + h] = temp;
+                j -= h;
+            }
+        }
+        h /= 2;
+    }
+}
+vector<long long> pratt_gaps(int n) {
+    vector<long long> g = {1};
+    size_t i2 = 0, i3 = 0;
+    while (g.size() < n) {
+        long long a = 2 * g[i2], b = 3 * g[i3];
+        long long next = min(a, b);
+        g.push_back(next);
+        if (next == a) i2++;
+        if (next == b) i3++;
+    }
+    return g;
+}
 void generate_random_data(vector<int>& arr) {
     random_device rd;
     mt19937 gen(rd());
@@ -55,7 +81,11 @@ void is_sorted(vector<int>& arr) {
         if (arr[i] > arr[i + 1]) throw runtime_error("Array is not sorted!");
     }
 }
-
+void is_sorted(vector<long long>& arr) {
+    for (int i = 0; i < arr.size() - 1; i++) {
+        if (arr[i] > arr[i + 1]) throw runtime_error("Array is not sorted!");
+    }
+}
 void add_to_file(const vector<double>& res, int n, ofstream& file) {
     file << n << ";";
     for (size_t k = 0; k < res.size(); k++) file << int(res[k]) << ";";  
@@ -64,7 +94,7 @@ void add_to_file(const vector<double>& res, int n, ofstream& file) {
 
 int main() {
     const int TEST_RUNS = 100;
-    ofstream file("results_curs.csv");
+    ofstream file("random.csv");
     file << "size;insertion_sort;shell_sort;sort\n";
     int arr[] = {50, 100, 200, 500, 1000, 2000, 5000, 10000, 15000, 20000};
     for (int i = 0; i < 10; i++) {
@@ -100,6 +130,80 @@ int main() {
             sum[2] += time_sort;
         }
         add_to_file({sum[0] / TEST_RUNS, sum[1] / TEST_RUNS, sum[2] / TEST_RUNS}, arr[i], file);
+        
     }
+    int arr0[] = {50, 100, 200, 500, 1000, 1300};
+    ofstream file1("shell.csv");
+    file1 << "size;best;worst\n";
+    for (int i = 0; i < 6; i++) {
+        vector<int> arr(arr0[i]);
+        vector<long long> prat;
+
+        double sum[2] = {0};
+        for (int j = 0; j < TEST_RUNS; j++) {
+            generate_random_data(arr);
+            sort(arr.begin(),arr.end());
+            prat =pratt_gaps(arr0[i]);
+
+            auto start_best = chrono::high_resolution_clock::now();
+            shell_sort(arr);
+            auto end_best = chrono::high_resolution_clock::now();
+            double time_best =
+                chrono::duration_cast<chrono::microseconds>(end_best - start_best).count();
+            is_sorted(arr);
+
+            auto start_worst = chrono::high_resolution_clock::now();
+            shell_sort(prat);
+            auto end_worst = chrono::high_resolution_clock::now();
+            double time_worst = chrono::duration_cast<chrono::microseconds>(end_worst - start_worst).count();
+            is_sorted(prat);
+
+            
+
+            sum[0] += time_best;
+            sum[1] += time_worst;
+            
+        }
+        add_to_file({sum[0] / TEST_RUNS, sum[1] / TEST_RUNS,}, arr0[i], file1);
+        
+    }
+    ofstream file2("insertion.csv");
+    file2 << "size;best;worst\n";
+    for (int i = 0; i < 6; i++) {
+        vector<int> arr1(arr0[i]),arr2(arr0[i]);
+        
+
+        double sum[2] = {0};
+        for (int j = 0; j < TEST_RUNS; j++) {
+            generate_random_data(arr1);
+            sort(arr1.begin(),arr1.end());
+            copy_vec(arr2,arr1);
+            reverse(arr2.begin(),arr2.end());
+            
+            
+
+            auto start_best = chrono::high_resolution_clock::now();
+            insertion_sort(arr1);
+            auto end_best = chrono::high_resolution_clock::now();
+            double time_best =
+                chrono::duration_cast<chrono::microseconds>(end_best - start_best).count();
+            is_sorted(arr1);
+
+            auto start_worst = chrono::high_resolution_clock::now();
+            insertion_sort(arr2);
+            auto end_worst = chrono::high_resolution_clock::now();
+            double time_worst = chrono::duration_cast<chrono::microseconds>(end_worst - start_worst).count();
+            is_sorted(arr2);
+
+            
+
+            sum[0] += time_best;
+            sum[1] += time_worst;
+            
+        }
+        add_to_file({sum[0] / TEST_RUNS, sum[1] / TEST_RUNS,}, arr0[i], file2);
+        
+    }
+
     return 0;
 }
