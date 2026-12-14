@@ -169,8 +169,9 @@ int main() {
     }
     ofstream file2("insertion.csv");
     file2 << "size;best;worst\n";
+    int arr_0[]={100,500,1000,2500,5000,10000};
     for (int i = 0; i < 6; i++) {
-        vector<int> arr1(arr0[i]*10),arr2(arr0[i]*10);
+        vector<int> arr1(arr_0[i]*10),arr2(arr_0[i]*10);
         
 
         double sum[2] = {0};
