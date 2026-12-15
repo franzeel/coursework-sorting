@@ -112,8 +112,9 @@ int main() {
     ofstream file("random.csv");
     
     file << "size;insertion_sort;shell_sort;shell_pratt;shell_sedgewick;sort\n";
-    for (int i = 0; i < 10; i++) {
     int arr[] = {10,25,50, 100, 200, 500, 1000, 2000, 5000, 10000, 15000, 20000};
+    for (int i = 0; i < 12; i++) {
+    
         vector<int> arr1(arr[i]), arr2(arr[i]), arr3(arr[i]),arr4(arr[i]),arr5(arr[i]);
         vector<int> p_gaps = pratt_gaps(arr[i]);
         vector<int> s_gaps = sedgewick_gaps(arr[i]);
