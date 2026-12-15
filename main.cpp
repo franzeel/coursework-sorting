@@ -10,12 +10,12 @@ using namespace std;
 void insertion_sort(vector<int>& v) {
     for (int i = 0; i < v.size(); i++) {
         int j = i - 1;
-        while (j >= 0 && v[j] > v[j + 1]) {
-            int temp = v[j];
-            v[j] = v[j + 1];
-            v[j + 1] = temp;
+        int key = v[i];
+        while (j >= 0 && v[j] > key) {
+            v[j + 1] = v[j];
             j--;
         }
+        v[j+1] = key;
     }
 }
 
@@ -103,7 +103,7 @@ void is_sorted(vector<int>& arr) {
 
 void add_to_file(const vector<double>& res, int n, ofstream& file) {
     file << n << ";";
-    for (size_t k = 0; k < res.size(); k++) file << int(res[k]) << ";";  
+    for (size_t k = 0; k < res.size(); k++) file << res[k] << ";";  
     file << "\n";
 }
 
@@ -113,7 +113,7 @@ int main() {
     
     file << "size;insertion_sort;shell_sort;shell_pratt;shell_sedgewick;sort\n";
     for (int i = 0; i < 10; i++) {
-    int arr[] = {50, 100, 200, 500, 1000, 2000, 5000, 10000, 15000, 20000};
+    int arr[] = {10,25,50, 100, 200, 500, 1000, 2000, 5000, 10000, 15000, 20000};
         vector<int> arr1(arr[i]), arr2(arr[i]), arr3(arr[i]),arr4(arr[i]),arr5(arr[i]);
         vector<int> p_gaps = pratt_gaps(arr[i]);
         vector<int> s_gaps = sedgewick_gaps(arr[i]);
@@ -127,31 +127,31 @@ int main() {
                         auto start_insert = chrono::high_resolution_clock::now();
             insertion_sort(arr1);
             auto end_insert = chrono::high_resolution_clock::now();
-            double time_insert = chrono::duration_cast<chrono::microseconds>(end_insert - start_insert).count();
+            double time_insert = chrono::duration<double, micro>(end_insert - start_insert).count();
             is_sorted(arr1);
 
             auto start_shell = chrono::high_resolution_clock::now();
             shell_sort(arr2);
             auto end_shell = chrono::high_resolution_clock::now();
-            double time_shell = chrono::duration_cast<chrono::microseconds>(end_shell - start_shell).count();
+            double time_shell = chrono::duration<double, micro>(end_shell - start_shell).count();
             is_sorted(arr2);
 
             auto start_pratt = chrono::high_resolution_clock::now();
             shell_sort_gaps(arr3, p_gaps);
             auto end_pratt = chrono::high_resolution_clock::now();
-            double time_pratt = chrono::duration_cast<chrono::microseconds>(end_pratt - start_pratt).count();
+            double time_pratt = chrono::duration<double, micro>(end_pratt - start_pratt).count();
             is_sorted(arr3);
 
             auto start_sedgewick = chrono::high_resolution_clock::now();
             shell_sort_gaps(arr4, s_gaps);
             auto end_sedgewick = chrono::high_resolution_clock::now();
-            double time_sedgewick = chrono::duration_cast<chrono::microseconds>(end_sedgewick - start_sedgewick).count();
+            double time_sedgewick = chrono::duration<double, micro>(end_sedgewick - start_sedgewick).count();
             is_sorted(arr4);
 
             auto start_sort = chrono::high_resolution_clock::now();
             sort(arr5.begin(), arr5.end());
             auto end_sort = chrono::high_resolution_clock::now();
-            double time_sort = chrono::duration_cast<chrono::microseconds>(end_sort - start_sort).count();
+            double time_sort = chrono::duration<double, micro>(end_sort - start_sort).count();
             is_sorted(arr5);
 
             sum[0] += time_insert;
@@ -184,13 +184,13 @@ int main() {
             insertion_sort(arr1);
             auto end_best = chrono::high_resolution_clock::now();
             double time_best =
-                chrono::duration_cast<chrono::microseconds>(end_best - start_best).count();
+                chrono::duration<double, micro>(end_best - start_best).count();
             is_sorted(arr1);
 
             auto start_worst = chrono::high_resolution_clock::now();
             insertion_sort(arr2);
             auto end_worst = chrono::high_resolution_clock::now();
-            double time_worst = chrono::duration_cast<chrono::microseconds>(end_worst - start_worst).count();
+            double time_worst = chrono::duration<double, micro>(end_worst - start_worst).count();
             is_sorted(arr2);
 
             
